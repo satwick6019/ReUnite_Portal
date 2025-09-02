@@ -33,7 +33,7 @@ EMAIL_HOST = "smtp.gmail.com"
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = "singhsatwick0@gmail.com"
-EMAIL_HOST_PASSWORD = "xvhl ilru jbtq ctyu"
+EMAIL_HOST_PASSWORD = "yeh_thodi_bataunga"
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 
