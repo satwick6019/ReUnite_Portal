@@ -1,0 +1,46 @@
+{% extends "lostfound/base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">📦 Found Items</h2>
+
+    {% if items %}
+        <div class="row">
+            {% for item in items %}
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-lg border-0 h-100">
+                        {% if item.photo %}
+                            <img src="{{ item.photo.url }}" class="card-img-top img-fluid" alt="{{ item.title }}" style="height:200px; object-fit:cover; border-top-left-radius:10px; border-top-right-radius:10px;">
+                        {% else %}
+                            <img src="https://via.placeholder.com/300x200?text=No+Image" class="card-img-top img-fluid" alt="No image" style="height:200px; object-fit:cover; border-top-left-radius:10px; border-top-right-radius:10px;">
+                        {% endif %}
+
+                        <div class="card-body">
+                            <h5 class="card-title">{{ item.title }}</h5>
+                            <p class="card-text text-muted">{{ item.description|truncatechars:100 }}</p>
+                            
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><strong>Finder:</strong> {{ item.name_of_finder }}</li>
+                                <li class="list-group-item"><strong>Phone:</strong> {{ item.phone_number }}</li>
+                                <li class="list-group-item"><strong>Email:</strong> {{ item.email }}</li>
+                                <li class="list-group-item"><strong>Category:</strong> {{ item.category }}</li>
+                            </ul>
+                        </div>
+
+                        <div class="card-footer text-center bg-light">
+                            <small class="text-muted">Added on {{ item.created_at|date:"M d, Y" }}</small>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">
+            No found items have been reported yet.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+
+
+

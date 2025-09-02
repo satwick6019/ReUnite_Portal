@@ -1,0 +1,68 @@
+{% extends "lostfound/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+  <h2 class="text-center text-primary fw-bold mb-4">📌 Lost Items</h2>
+
+  <div class="row g-4">
+    {% for item in items %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 rounded-4 position-relative overflow-hidden hover-scale">
+          {% if item.photo %}
+            <img src="{{ item.photo.url }}" class="card-img-top" alt="{{ item.title }}">
+          {% else %}
+            <img src="{% static 'lostfound/images/default_lost.png' %}" class="card-img-top" alt="No Image">
+          {% endif %}
+
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title fw-bold">
+              {{ item.title }}
+              {% if item.reward %}
+                <span class="badge bg-success ms-2">₹{{ item.reward }}</span>
+              {% endif %}
+            </h5>
+
+            <p class="card-text text-muted mb-2">{{ item.description|linebreaksbr }}</p>
+
+            <small class="text-secondary mb-3">
+              {% comment %} Status: <span class="fw-semibold">{{ item.status }}</span><br> {% endcomment %}
+              Reported: {{ item.created_at|date:"j M Y, H:i" }}
+            </small>
+
+            {% comment %} {% if item.status != "Claimed" %}
+              <a href="{% url 'claim_lost' item.id %}" class="btn btn-success mt-auto shadow-sm">
+                Mark as Claimed
+              </a> {% endcomment %}
+            {% comment %} {% else %}
+              <span class="badge bg-secondary mt-auto">Claimed</span>
+            {% endif %} {% endcomment %}
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <p class="text-center text-muted">No lost items yet.</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Custom CSS for subtle animations -->
+<style>
+  .hover-scale {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .hover-scale:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+</style>
+{% endblock %}
+
+
+
+
+
+
+

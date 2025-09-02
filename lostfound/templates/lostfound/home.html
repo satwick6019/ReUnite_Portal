@@ -1,0 +1,43 @@
+{% extends "lostfound/base.html" %}
+{% block content %}
+<div class="text-center my-5">
+  <h1 class="display-4 fw-bold">Welcome to <span class="text-primary">ReUnite</span></h1>
+  <p class="lead">Report lost/found items for Gyan Ganga College</p>
+
+  <a class="btn btn-primary btn-lg me-2" href="{% url 'report_lost' %}">Report Lost</a>
+  <a class="btn btn-outline-primary btn-lg" href="{% url 'report_found' %}">Report Found</a>
+</div>
+
+<div class="row text-center mt-5">
+  <div class="col-md-4">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <h5 class="card-title">Lost Items</h5>
+        <p class="card-text">Browse items reported lost by students.</p>
+        <a href="{% url 'lost_items' %}" class="btn btn-outline-primary">View Lost Items</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <h5 class="card-title">Found Items</h5>
+        <p class="card-text">See items reported found and waiting for owners.</p>
+        <a href="{% url 'found_items' %}" class="btn btn-outline-success">View Found Items</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <h5 class="card-title">Report an Item</h5>
+        <p class="card-text">Quickly report any lost or found item here.</p>
+        <a href="{% url 'report_lost' %}" class="btn btn-outline-danger">Report Now</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

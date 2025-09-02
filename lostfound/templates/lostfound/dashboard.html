@@ -1,0 +1,193 @@
+{% extends "lostfound/base.html" %}
+{% load widget_tweaks %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Your Dashboard</h2>
+
+    <!-- Report Lost Item Card (full form from LostItemForm) -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header">Report Lost Item</div>
+        <div class="card-body">
+            <form method="POST" enctype="multipart/form-data" novalidate>
+                {% csrf_token %}
+                {# Render each field with bootstrap styling using widget_tweaks #}
+                {% for field in form %}
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold">{{ field.label }}</label>
+                    {{ field|add_class:"form-control" }}
+                    {% if field.help_text %}
+                      <div class="form-text">{{ field.help_text }}</div>
+                    {% endif %}
+                    {% if field.errors %}
+                      <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                    {% endif %}
+                  </div>
+                {% endfor %}
+
+                <div class="d-flex justify-content-between align-items-center">
+                  <button type="submit" class="btn btn-primary">Report</button>
+                  <small class="text-muted">Tip: clear photo + short description = faster matches</small>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- History of Lost Items (compact list) -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header">Your Reported Lost Items</div>
+        <div class="card-body p-0">
+            {% if my_lost_items %}
+                <ul class="list-group list-group-flush">
+                    {% for item in my_lost_items %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ item.title }}</strong>
+                                {% if item.reward %}<span class="badge bg-success ms-2">₹{{ item.reward }}</span>{% endif %}
+                                <div class="text-muted small">{{ item.category }} • {{ item.created_at|date:"j M Y, H:i" }}</div>
+                                <div class="small text-truncate" style="max-width:420px;">{{ item.description }}</div>
+                            </div>
+
+                            <div class="text-end">
+                                <form method="POST" action="{% url 'delete_lost_item' item.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-success btn-sm">Found ✅</button>
+                                </form>
+                                <div class="mt-2">
+                                    <a href="{% url 'lost_items' %}" class="btn btn-sm btn-outline-secondary">View</a>
+                                </div>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="p-3 text-muted">You haven't reported any lost items yet.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Logout -->
+    <div class="text-center">
+        <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+
+{% comment %} {% extends "lostfound/base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Your Dashboard</h2>
+
+    <!-- Lost Item Form -->
+    <div class="card mb-4">
+        <div class="card-header">Report Lost Item</div>
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Item Name</label>
+                    <input type="text" name="item_name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea name="description" class="form-control" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Report</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- History of Lost Items -->
+    <div class="card mb-4">
+        <div class="card-header">Your Reported Lost Items</div>
+        <ul class="list-group list-group-flush">
+            {% for item in lost_items %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ item.item_name }}</strong><br>
+                        <small class="text-muted">{{ item.description }}</small>
+                    </div>
+                    <form method="POST" action="{% url 'delete_lost_item' item.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-success">Found</button>
+                    </form>
+                </li>
+            {% empty %}
+                <li class="list-group-item text-muted">No items reported yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Logout -->
+    <div class="text-center">
+        <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+    </div>
+</div>
+{% endblock %} {% endcomment %}
+
+
+
+{% comment %} {% extends "lostfound/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container py-4">
+
+  <!-- Title -->
+  <h2 class="text-center text-primary fw-bold mb-4">🎓 Student Dashboard</h2>
+
+  <!-- Report Lost Item Form -->
+  <div class="card shadow-sm border-0 rounded-4 mb-4">
+    <div class="card-body">
+      <h5 class="fw-bold text-secondary mb-3">Report a Lost Item</h5>
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary shadow-sm">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lost Item History -->
+  <div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body">
+      <h5 class="fw-bold text-secondary mb-3">📌 My Lost Items</h5>
+      {% if my_lost_items %}
+        <ul class="list-group list-group-flush">
+          {% for item in my_lost_items %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <strong>{{ item.title }}</strong><br>
+                <small class="text-muted">{{ item.created_at|date:"j M Y, H:i" }}</small>
+              </div>
+              <a href="{% url 'mark_found' item.id %}" class="btn btn-success btn-sm">Found ✅</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted">You haven't reported any lost items yet.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Logout Button -->
+  <div class="text-center mt-4">
+    <a href="{% url 'logout' %}" class="btn btn-danger px-4 shadow-sm">Logout</a>
+  </div>
+
+</div>
+
+<!-- Animations -->
+<style>
+  .card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+  }
+</style>
+{% endblock %} {% endcomment %}

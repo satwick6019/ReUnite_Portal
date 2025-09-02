@@ -1,0 +1,85 @@
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #f0f4ff, #dfe9f3);
+    margin: 0;
+    padding: 0;
+}
+
+
+.form-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0px 6px 15px rgba(0,0,0,0.1);
+    animation: fadeInUp 0.8s ease-in-out;
+}
+
+
+.lost-form h2 {
+    color: #d9534f;
+}
+.found-form h2 {
+    color: #28a745;
+}
+
+
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+.form-group input, 
+.form-group textarea, 
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    transition: 0.2s;
+}
+.form-group input:focus, 
+.form-group textarea:focus, 
+.form-group select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+
+
+.error {
+    color: red;
+    font-size: 0.85em;
+}
+
+
+button.btn {
+    display: inline-block;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    color: #fff;
+    font-weight: bold;
+    transition: transform 0.2s ease-in-out;
+}
+button.btn:hover {
+    transform: scale(1.05);
+}
+.btn-danger {
+    background: #d9534f;
+}
+.btn-success {
+    background: #28a745;
+}
+
+/* Animation */
+@keyframes fadeInUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
